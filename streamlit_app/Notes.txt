@@ -1,0 +1,5 @@
+docker network create mlops
+
+docker run -itd -p 8000 --name mlops-app --network mlops web-app:v1
+
+docker run -itd -p 8001:8501 --name mlops-ui --network mlops -e API_URL="http://mlops-app:8000" app:v1
